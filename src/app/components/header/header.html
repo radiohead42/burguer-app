@@ -1,1 +1,14 @@
-<p>header works!</p>
+<div class="row">
+
+  <div class="col-2">
+    <img src="/img/logo_app.jpg" alt="logo" routerLink="/categories" width="60px" height="60px">
+  </div>
+
+  <div class="col-10 text-end align-content-center">
+    @for (languaje of languajes; track languaje) {
+    <img [src]="'img/flags/' + languaje + '.png'" [alt]="languaje" width="32px" height="32px" clsas="me-2" (click)="changeLanguaje(languaje)">
+    }
+    <mat-icon aria-hidden="false" aria-label="Shopping cart" matBadge="0" fontIcon="shopping_cart" routerLink="/pay-order"></mat-icon>
+  </div>
+
+</div>

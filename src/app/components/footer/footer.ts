@@ -1,9 +1,15 @@
+import { DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
-  imports: [],
+  imports: [TranslatePipe, DatePipe],
   selector: 'app-footer',
   styleUrl: './footer.scss',
   templateUrl: './footer.html',
 })
-export class Footer {}
+export class Footer {
+
+  today: Date = new Date();
+
+}

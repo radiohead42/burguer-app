@@ -1,1 +1,5 @@
-<p>footer works!</p>
+<div class="row h-100">
+  <div class="col-12 text-center align-content-center text-light">
+    <span> {{ 'label.footer' | translate: { year: ( today | date: 'YYYY' ) } }} </span>
+  </div>
+</div>
