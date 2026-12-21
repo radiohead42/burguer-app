@@ -11,22 +11,27 @@
       </div>
 
       <div class="row">
-        <div class="col-12 h-100 text-center">
+        <div class="col-12 h-100 text-center" [ngClass]="{'col-md-4 sticky-md-top': product.extras}">
 
           <img [src]="'/products/' + product.img" [alt]="product.name | translate">
 
           <div class="row mt-4 mb-4">
             <div class="col-7">
-              <span class="h4"> {{ 'label.price' | translate }}: {{ product.price }} </span>
+              <span class="h4"> {{ 'label.price' | translate }}: {{ product.price * quantity() }} </span>
             </div>
+
             <div class="col-5">
-              <button mat-mini-fab class="me-2">
+
+              <button mat-mini-fab class="me-2" (click)="oneLessProduct()" [disabled]="quantity() < 1">
                 <mat-icon>remove</mat-icon>
               </button>
-              <span class="h4 me-2 ms-2 text-center">1</span>
-              <button mat-mini-fab class="ms-2">
+
+              <span class="h4 me-2 ms-2 text-center">{{ quantity() }}</span>
+
+              <button mat-mini-fab class="ms-2" (click)="oneMoreProduct()">
                 <mat-icon>add</mat-icon>
               </button>
+
             </div>
           </div>
 
@@ -35,6 +40,42 @@
           <button mat-flat-button class="me-2" (click)="goBack()"> {{ 'label.back' | translate }} </button>
 
         </div>
+
+        @if(product.extras) {
+        <div class="col-md-8 col-12">
+
+          <div class="row">
+            <div class="col-12">
+              @for(extra of product.extras; track extra) {
+
+                @if(extra.label) {
+                <div class="row mb-4">
+                  <div class="col-12">
+                    <span class="h2"> {{ extra.label | translate }} </span>
+                  </div>
+                </div>
+                }
+
+                <div class="row">
+                  @for(block of extra.blocks; track block) {
+                    <div class="col-md-4 col-6 mb-4">
+                      <mat-card class="bg-white text-center h-100">
+                        <img mat-card-image class="p-1" [src]="'/products/' + block.img" [alt]="block.name | translate">
+                        <mat-card-content>
+
+                        </mat-card-content>
+                      </mat-card>
+                    </div>
+                  }
+                </div>
+                <mat-divider class="mt-4 mb-4"></mat-divider>
+              }
+            </div>
+          </div>
+
+        </div>
+        }
+
       </div>
 
     }
